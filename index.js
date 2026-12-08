@@ -13,7 +13,7 @@ const unknownEndpoint = (request, response) => {
 };
 
 //
-morgan.token("body", (request, response) => {
+morgan.token("body", (request) => {
   return JSON.stringify(request.body);
 });
 
