@@ -7,10 +7,10 @@ const url = process.env.MONGODB_URI;
 mongoose
   .connect(url)
   .then(() => {
-    console.log("Conected to MongoDB");
+    console.log("Connected to MongoDB");
   })
   .catch((error) => {
-    console.error("Error:", error);
+    console.error("Error connecting to MongoDB:", error.message);
   });
 
 const personSchema = new mongoose.Schema({
@@ -24,11 +24,11 @@ const personSchema = new mongoose.Schema({
     minLength: [8, "Number must be at least 8 characters long"],
     required: [true, "Number is required"],
     validate: {
-      validator: function (v) {
-        return /^\d{2,3}-\d+$/.test(v);
+      validator: function (value) {
+        return /^\d{2,3}-\d+$/.test(value);
       },
       message: (props) =>
-        `${props.value} is not a valid phone number! Use format XX-XXXXX or XXX-XXXX`,
+        `${props.value} is not a valid phone number! Expected format XX-XXXXX or XXX-XXXX`,
     },
   },
 });

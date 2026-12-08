@@ -88,6 +88,7 @@ app.post("/api/persons", (request, response, next) => {
   }
 
   const person = new Person({ name, number });
+
   person
     .save()
     .then((savedPerson) => {
@@ -104,7 +105,7 @@ app.put("/api/persons/:id", (request, response, next) => {
     request.params.id,
     { name, number },
     {
-      new: true,
+      returnDocument: "after",
       runValidators: true,
       context: "query",
     },
@@ -119,6 +120,8 @@ app.put("/api/persons/:id", (request, response, next) => {
     .catch((error) => next(error));
 });
 
+app.use(unknownEndpoint);
+
 // ===================== Handle error middleware =====================
 const errorHandler = (error, request, response, next) => {
   console.error(error.message);
@@ -131,7 +134,6 @@ const errorHandler = (error, request, response, next) => {
 };
 
 app.use(errorHandler);
-app.use(unknownEndpoint);
 
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
