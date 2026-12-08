@@ -3,7 +3,6 @@ const mongoose = require("mongoose");
 mongoose.set("strictQuery", false);
 
 const url = process.env.MONGODB_URI;
-console.log("Connection to MongoDB");
 
 mongoose
   .connect(url)
@@ -17,10 +16,21 @@ mongoose
 const personSchema = new mongoose.Schema({
   name: {
     type: String,
-    minLength: 3,
-    required: true
+    minLength: [3, "Name must be at least 3 characters long"],
+    required: [true, "Name is required"],
   },
-  number: String,
+  number: {
+    type: String,
+    minLength: [8, "Number must be at least 8 characters long"],
+    required: [true, "Number is required"],
+    validate: {
+      validator: function (v) {
+        return /^\d{2,3}-\d+$/.test(v);
+      },
+      message: (props) =>
+        `${props.value} is not a valid phone number! Use format XX-XXXXX or XXX-XXXX`,
+    },
+  },
 });
 
 personSchema.set("toJSON", {
